@@ -1,0 +1,179 @@
+:root {
+  --odoo-brand: #714b67; /* Morado primario */
+  --odoo-grey: #8f8f8f;
+  --odoo-teal: #017e84; /* Verde Secundario */
+  --odoo-light-green: #e46e78;
+  --odoo-light-red: #218799;
+  --odoo-silver: #5b899e;
+  --odoo-gold: #e4a900;
+}
+
+body {
+  background-color: #fdfdfd;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  overflow-x: hidden; /* Evita cualquier barra de desplazamiento horizontal accidental */
+}
+
+.roulette-container {
+  position: relative;
+  width: 450px; /* Tamaño aumentado para pantallas de proyección 16:9 */
+  height: 450px; /* Tamaño aumentado para pantallas de proyección 16:9 */
+  max-width: 90vw; /* Asegura que no se rompa en celulares */
+  max-height: 90vw; /* Asegura que no se rompa en celulares */
+  margin: 0 auto;
+}
+
+/* Este es el bloque que faltaba y arregla los bugs de animación y centrado */
+#rouletteCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  /* La transición es la clave del rendimiento: 5 segundos, curva de desaceleración (ease-out) */
+  transition: transform 5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transform: rotate(0deg);
+}
+
+/* El puntero superior de la ruleta */
+.roulette-pointer {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 25px solid var(--odoo-gold); /* Flecha gold */
+  z-index: 10;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* --- CLASES DE TIPOGRAFÍA (Editables manualmente) --- */
+.font-short {
+  font-family: "Caveat", "Open Sans", Helvetica, sans-serif;
+  font-weight: 700;
+}
+.font-long {
+  font-family: "Inter", "Open Sans", Helvetica, sans-serif;
+}
+
+.text-btn {
+  font-family: "Caveat", "Open Sans", Helvetica, sans-serif;
+  font-size: 1.8rem;
+  color: white !important;
+}
+.text-card-area {
+  font-family: "Inter", "Open Sans", Helvetica, sans-serif;
+  font-size: 0.9rem;
+  color: white;
+  background-color: var(--odoo-silver); /* Añadimos color base de respaldo */
+}
+.text-card-title {
+  font-family: "Caveat", "Open Sans", Helvetica, sans-serif;
+  font-size: 2.5rem;
+  color: var(--odoo-brand);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.text-card-desc {
+  font-family: "Inter", "Open Sans", Helvetica, sans-serif;
+  font-size: 1.1rem;
+  color: #333;
+}
+.text-card-hint {
+  font-family: "Inter", "Open Sans", Helvetica, sans-serif;
+  font-size: 0.95rem;
+  color: var(--odoo-grey);
+  margin-top: 1rem;
+  border-top: 1px dashed var(--odoo-grey);
+  padding-top: 0.5rem;
+}
+
+/* Botones personalizados con colores de marca */
+.btn-brand-primary {
+  background-color: var(--odoo-brand);
+  border-color: var(--odoo-brand);
+}
+.btn-brand-primary:hover {
+  background-color: #5a3c52;
+  border-color: #5a3c52;
+}
+.btn-brand-secondary {
+  background-color: var(--odoo-teal);
+  border-color: var(--odoo-teal);
+}
+.btn-brand-secondary:hover {
+  background-color: #016266;
+  border-color: #016266;
+}
+
+.logo-scaleup {
+  max-width: 280px; /* Ajuste para llenar mejor la columna lateral */
+  width: 100%;
+  height: auto;
+}
+
+/* --- NUEVAS CLASES PARA EL OVERLAY Y EL TEMPORIZADOR --- */
+#overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 1000;
+  flex-direction: column; /* Apila los elementos verticalmente */
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem; /* Espacio entre la tarjeta y el botón de volver a jugar */
+  backdrop-filter: blur(3px); /* Efecto cristal para difuminar la ruleta */
+}
+
+#resultCard {
+  width: 90%;
+  max-width: 450px;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  border: none;
+  border-radius: 15px;
+  text-align: center !important; /* Alinear al centro todo el texto */
+  display: block; /* Asegurarnos de que el modal sea visible dentro del overlay */
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.card-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.timer-badge {
+  background-color: var(--odoo-gold);
+  color: black;
+  font-weight: bold;
+  font-family: "Inter", sans-serif;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#btnAction {
+  position: relative;
+  z-index: 1001; /* Asegurar que el botón esté por encima del overlay oscuro si fuera necesario */
+}

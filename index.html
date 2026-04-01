@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruleta Scale-Up!</title>
+    <!-- Usamos Bootstrap 5 para garantizar compatibilidad con Odoo 16+ -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body
+    class="min-vh-100 d-flex align-items-center justify-content-center bg-light"
+  >
+    <!-- Contenedor Principal con Grid de Bootstrap para 16:9 -->
+    <div class="container-fluid px-lg-5">
+      <div class="row align-items-center justify-content-center w-100">
+        <!-- COLUMNA IZQUIERDA: Logo y Botón (col-md-4 para proporción 2:3 en pantallas grandes) -->
+        <div
+          class="col-12 col-md-4 d-flex flex-column align-items-center justify-content-center gap-5 mb-5 mb-md-0"
+        >
+          <!-- Logo restaurado a la cadena base64 -->
+          <img
+            src="data:image/webp;base64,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"
+            alt="Scale UP!"
+            class="logo-scaleup"
+            loading="lazy"
+          />
+          <!-- Botón de Acción Principal (Solo "Girar Ruleta") -->
+          <button
+            id="btnAction"
+            class="btn btn-brand-primary text-btn px-5 py-2 rounded-pill shadow w-100"
+            style="max-width: 250px"
+          >
+            Girar Ruleta
+          </button>
+        </div>
+
+        <!-- COLUMNA DERECHA: Ruleta (col-md-8 para proporción 2:3 en pantallas grandes) -->
+        <div
+          class="col-12 col-md-8 d-flex justify-content-center position-relative"
+        >
+          <!-- Contenedor de la Ruleta -->
+          <div class="roulette-container my-2" id="wheelWrapper">
+            <div class="roulette-pointer"></div>
+            <canvas id="rouletteCanvas" width="500" height="500"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay que contiene la Tarjeta de Resultado y el nuevo Botón -->
+    <div id="overlay">
+      <!-- Tarjeta del Reto -->
+      <div id="resultCard" class="card shadow-lg">
+        <div class="card-body p-4">
+          <div class="card-header-custom">
+            <!-- El color de fondo de este badge se asignará dinámicamente en JS -->
+            <span class="badge text-card-area" id="resultArea">Área</span>
+            <div class="timer-badge" id="timerDisplay">03:00</div>
+          </div>
+          <h5 class="card-title text-card-title" id="resultTitle">
+            Nombre del Reto
+          </h5>
+          <p class="card-text text-card-desc" id="resultChallenge">
+            Aquí aparecerá el contexto o descripción del reto a completar.
+          </p>
+          <div class="text-card-hint" id="resultHint">
+            💡 Pista: Aquí aparecerá la ayuda.
+          </div>
+        </div>
+      </div>
+
+      <!-- Nuevo Botón "Volver a Jugar" centrado debajo de la tarjeta -->
+      <button
+        id="btnReplay"
+        class="btn btn-brand-secondary text-btn px-5 py-2 rounded-pill shadow"
+        style="max-width: 250px; width: 90%"
+      >
+        Volver a Jugar
+      </button>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
