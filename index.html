@@ -21,6 +21,27 @@
   <body
     class="min-vh-100 d-flex align-items-center justify-content-center bg-light"
   >
+    <!-- Contador discreto en la esquina superior derecha -->
+    <div
+      id="spinCounter"
+      style="
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 0.85rem;
+        color: var(--odoo-grey);
+        font-family: &quot;Inter&quot;, sans-serif;
+        z-index: 10;
+      "
+    >
+      Veces que se ha girado la ruleta:
+      <span
+        id="spinCountValue"
+        style="font-weight: bold; color: var(--odoo-brand)"
+        >0</span
+      >
+    </div>
+
     <!-- Contenedor Principal con Grid de Bootstrap para 16:9 -->
     <div class="container-fluid px-lg-5">
       <div class="row align-items-center justify-content-center w-100">

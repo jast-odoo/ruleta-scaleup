@@ -17,6 +17,20 @@ class RouletteWidget {
     this.overlay = document.getElementById("overlay"); // Referencia al overlay
     this.timerDisplay = document.getElementById("timerDisplay"); // Referencia al temporizador
 
+    // Referencias y estado del contador
+    this.spinCountDisplay = document.getElementById("spinCountValue");
+    // Leemos el valor del navegador. Si es null, arranca en 0.
+    this.spinCount = parseInt(localStorage.getItem("scaleup_spin_count")) || 0;
+
+    /* * 🛠️ NOTA PARA EL ADMINISTRADOR / DESARROLLADOR:
+     * Para reiniciar este contador manualmente a 0, abre las herramientas
+     * de desarrollador de tu navegador (F12 o Clic Derecho > Inspeccionar),
+     * ve a la pestaña "Consola" (Console), escribe el siguiente comando
+     * y presiona Enter:
+     * * localStorage.setItem("scaleup_spin_count", 0);
+     * * Luego, simplemente recarga la página.
+     */
+
     // Estado
     this.isSpinning = false;
     this.currentRotation = 0; // Grados acumulados totales
@@ -27,8 +41,16 @@ class RouletteWidget {
   }
 
   init() {
+    this.updateSpinCounterUI(); // Pintar el contador apenas carga la página
     this.drawWheel();
     this.bindEvents();
+  }
+
+  // Función dedicada a actualizar el DOM del contador
+  updateSpinCounterUI() {
+    if (this.spinCountDisplay) {
+      this.spinCountDisplay.innerText = this.spinCount;
+    }
   }
 
   bindEvents() {
@@ -107,6 +129,11 @@ class RouletteWidget {
     this.btnAction.innerText = "Girando...";
     // Quitar la sombra durante la animación para no distraer visualmente
     this.btnAction.classList.remove("shadow");
+
+    // Aumentar el contador, guardarlo y actualizar la pantalla
+    this.spinCount++;
+    localStorage.setItem("scaleup_spin_count", this.spinCount);
+    this.updateSpinCounterUI();
 
     // Lógica del giro:
     // Añadimos entre 5 y 10 vueltas completas (360 * random)
