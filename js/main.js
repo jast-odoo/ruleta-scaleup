@@ -69,6 +69,13 @@ class RouletteWidget {
     this.canvas.addEventListener("transitionend", () => {
       this.onSpinEnd();
     });
+
+    // NUEVO CÓDIGO: Actualizar el reloj de golpe al volver a la pestaña
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && this.timerInterval) {
+        this.updateTimerDisplay();
+      }
+    });
   }
 
   drawWheel() {
@@ -201,30 +208,45 @@ class RouletteWidget {
 
   startTimer() {
     clearInterval(this.timerInterval);
-    this.timeLeft = 180; // Reiniciar a 3 minutos
-    this.updateTimerDisplay();
+
+    // NUEVA LÓGICA: Calculamos el Timestamp exacto en el que terminará el reto
+    // Date.now() nos da la hora actual en milisegundos. Le sumamos 3 minutos (180,000 ms).
+    this.endTime = Date.now() + 180 * 1000;
+
+    this.updateTimerDisplay(); // Refrescar pantalla inmediatamente
 
     this.timerInterval = setInterval(() => {
-      this.timeLeft--;
       this.updateTimerDisplay();
-
-      if (this.timeLeft <= 0) {
-        clearInterval(this.timerInterval);
-      }
     }, 1000);
   }
 
   updateTimerDisplay() {
-    const minutes = Math.floor(this.timeLeft / 60)
+    if (!this.endTime) return;
+
+    // Calculamos cuántos milisegundos faltan comparando el futuro con el presente
+    const timeLeftMs = this.endTime - Date.now();
+
+    // Si el tiempo ya se acabó o es negativo
+    if (timeLeftMs <= 0) {
+      clearInterval(this.timerInterval);
+      this.timerDisplay.innerText = "00:00";
+      return;
+    }
+
+    // Convertir los milisegundos restantes a minutos y segundos
+    const totalSecondsLeft = Math.floor(timeLeftMs / 1000);
+    const minutes = Math.floor(totalSecondsLeft / 60)
       .toString()
       .padStart(2, "0");
-    const seconds = (this.timeLeft % 60).toString().padStart(2, "0");
+    const seconds = (totalSecondsLeft % 60).toString().padStart(2, "0");
+
     this.timerDisplay.innerText = `${minutes}:${seconds}`;
   }
 
   reset() {
     this.overlay.style.display = "none";
-    clearInterval(this.timerInterval); // Detener el reloj si se cierra antes
+    clearInterval(this.timerInterval); // Detener el reloj
+    this.endTime = null; // NUEVO CÓDIGO: Limpiamos la hora de finalización
 
     // Restaurar el botón original "Girar Ruleta" en la columna izquierda
     this.btnAction.style.visibility = "visible";
